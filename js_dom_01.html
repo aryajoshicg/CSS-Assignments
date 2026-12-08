@@ -1,0 +1,463 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript DOM Assignments</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: darkblue;
+        }
+
+        .assignment {
+            background-color: white;
+            padding: 20px;
+            margin: 20px;
+            border: 1px solid gray;
+            border-radius: 8px;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        input {
+            padding: 8px;
+            margin: 5px;
+        }
+
+        #box3 {
+            background-color: lightblue;
+            padding: 20px;
+            width: 200px;
+            margin-bottom: 10px;
+        }
+
+        #keyboardBox {
+            background-color: lightgreen;
+            padding: 30px;
+            width: 200px;
+            text-align: center;
+        }
+
+        #count {
+            font-weight: bold;
+        }
+
+        #counterNumber {
+            font-size: 30px;
+        }
+
+        .dark {
+            background-color: #222;
+            color: white;
+        }
+
+        .dark .assignment {
+            background-color: #444;
+            color: white;
+        }
+
+        li {
+            margin: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>JavaScript DOM Assignments</h1>
+
+
+    <!-- Assignment 1 -->
+    <div class="assignment">
+        <h2>Assignment 1 - Change Text on Click</h2>
+
+        <p id="para1">This is the original paragraph.</p>
+
+        <button id="btn1">Change Text</button>
+    </div>
+
+
+    <!-- Assignment 2 -->
+    <div class="assignment">
+        <h2>Assignment 2 - Change Style on Click</h2>
+
+        <h2 id="heading2">Hello! Change my style.</h2>
+
+        <button id="btn2">Change Style</button>
+    </div>
+
+
+    <!-- Assignment 3 -->
+    <div class="assignment">
+        <h2>Assignment 3 - Toggle Text and Color</h2>
+
+        <div id="box3">
+            This is the first text.
+        </div>
+
+        <button id="btn3">Toggle Box</button>
+    </div>
+
+
+    <!-- Assignment 4 -->
+    <div class="assignment">
+        <h2>Assignment 4 - Live Character Counter</h2>
+
+        <input type="text" id="textInput" placeholder="Enter something here">
+
+        <p>Characters: <span id="count">0</span></p>
+    </div>
+
+
+    <!-- Assignment 5 -->
+    <div class="assignment">
+        <h2>Assignment 5 - Form Submission Message</h2>
+
+        <form id="myForm">
+            <input type="text" id="nameInput" placeholder="Enter your name" required>
+
+            <button type="submit">Submit</button>
+        </form>
+
+        <p id="message"></p>
+    </div>
+
+
+    <!-- Assignment 6 -->
+    <div class="assignment">
+        <h2>Assignment 6 - Keyboard Color Changer</h2>
+
+        <p>Press the SPACE key to change the box color.</p>
+
+        <div id="keyboardBox">
+            Press Space!
+        </div>
+    </div>
+
+
+    <!-- Assignment 7 -->
+    <div class="assignment">
+        <h2>Assignment 7 - Counter App</h2>
+
+        <p id="counterNumber">0</p>
+
+        <button id="increase">Increase</button>
+        <button id="decrease">Decrease</button>
+        <button id="reset">Reset</button>
+    </div>
+
+
+    <!-- Assignment 8 -->
+    <div class="assignment">
+        <h2>Assignment 8 - Light / Dark Mode Toggle</h2>
+
+        <p>Click the button to change the page theme.</p>
+
+        <button id="themeBtn">Dark Mode</button>
+    </div>
+
+
+    <!-- Assignment 9 -->
+    <div class="assignment">
+        <h2>Assignment 9 - Random Quote Generator</h2>
+
+        <p id="quote">Click the button to get a quote.</p>
+
+        <p id="author"></p>
+
+        <button id="quoteBtn">Generate Quote</button>
+    </div>
+
+
+    <!-- Assignment 10 -->
+    <div class="assignment">
+        <h2>Assignment 10 - Mini Todo List</h2>
+
+        <input type="text" id="taskInput" placeholder="Enter your task">
+
+        <button id="addTask">Add Task</button>
+
+        <ul id="taskList"></ul>
+    </div>
+
+
+    <script>
+
+        // Assignment 1 - Change Text on Click
+
+        document.getElementById("btn1").addEventListener("click", function() {
+
+            document.getElementById("para1").innerHTML =
+            "The paragraph text has been changed!";
+
+        });
+
+
+        // Assignment 2 - Change Style on Click
+
+        document.getElementById("btn2").addEventListener("click", function() {
+
+            let heading = document.getElementById("heading2");
+
+            heading.style.color = "red";
+            heading.style.fontSize = "35px";
+            heading.style.backgroundColor = "yellow";
+
+        });
+
+
+        // Assignment 3 - Toggle Text and Color
+
+        let toggle = 0;
+
+        document.getElementById("btn3").addEventListener("click", function() {
+
+            let box = document.getElementById("box3");
+
+            if (toggle == 0) {
+
+                box.innerHTML = "The text has changed!";
+                box.style.backgroundColor = "lightcoral";
+
+                toggle = 1;
+
+            } else {
+
+                box.innerHTML = "This is the first text.";
+                box.style.backgroundColor = "lightblue";
+
+                toggle = 0;
+
+            }
+
+        });
+
+
+        // Assignment 4 - Live Character Counter
+
+        document.getElementById("textInput").addEventListener("input", function() {
+
+            let text = document.getElementById("textInput").value;
+
+            let length = text.length;
+
+            let count = document.getElementById("count");
+
+            count.innerHTML = length;
+
+            if (length > 40) {
+
+                count.style.color = "red";
+
+            } else {
+
+                count.style.color = "black";
+
+            }
+
+        });
+
+
+        // Assignment 5 - Form Submission Message
+
+        document.getElementById("myForm").addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            let name = document.getElementById("nameInput").value;
+
+            document.getElementById("message").innerHTML =
+            "Thank you, " + name + "! Your form has been submitted.";
+
+            document.getElementById("nameInput").value = "";
+
+        });
+
+
+        // Assignment 6 - Keyboard Color Changer
+
+        document.addEventListener("keydown", function(event) {
+
+            if (event.code == "Space") {
+
+                let randomColor = "#" + Math.floor(Math.random() * 16777215).toString(16).padStart(6, "0");
+
+                document.getElementById("keyboardBox").style.backgroundColor = randomColor;
+
+                event.preventDefault();
+
+            }
+
+        });
+
+
+        // Assignment 7 - Counter App
+
+        let number = 0;
+
+        function updateCounter() {
+
+            let display = document.getElementById("counterNumber");
+
+            display.innerHTML = number;
+
+            if (number > 0) {
+
+                display.style.color = "green";
+
+            } else if (number < 0) {
+
+                display.style.color = "red";
+
+            } else {
+
+                display.style.color = "black";
+
+            }
+
+        }
+
+        document.getElementById("increase").addEventListener("click", function() {
+
+            number++;
+
+            updateCounter();
+
+        });
+
+
+        document.getElementById("decrease").addEventListener("click", function() {
+
+            number--;
+
+            updateCounter();
+
+        });
+
+
+        document.getElementById("reset").addEventListener("click", function() {
+
+            number = 0;
+
+            updateCounter();
+
+        });
+
+
+        // Assignment 8 - Light / Dark Mode Toggle
+
+        document.getElementById("themeBtn").addEventListener("click", function() {
+
+            document.body.classList.toggle("dark");
+
+            let btn = document.getElementById("themeBtn");
+
+            if (document.body.classList.contains("dark")) {
+
+                btn.innerHTML = "Light Mode";
+
+            } else {
+
+                btn.innerHTML = "Dark Mode";
+
+            }
+
+        });
+
+
+        // Assignment 9 - Random Quote Generator
+
+        let quotes = [
+
+            {
+                text: "Believe you can and you're halfway there.",
+                author: "Theodore Roosevelt"
+            },
+
+            {
+                text: "Never give up on your dreams.",
+                author: "Unknown"
+            },
+
+            {
+                text: "The future depends on what you do today.",
+                author: "Mahatma Gandhi"
+            },
+
+            {
+                text: "Learning never exhausts the mind.",
+                author: "Leonardo da Vinci"
+            },
+
+            {
+                text: "Success is not final, failure is not fatal.",
+                author: "Winston Churchill"
+            }
+
+        ];
+
+
+        document.getElementById("quoteBtn").addEventListener("click", function() {
+
+            let random = Math.floor(Math.random() * quotes.length);
+
+            document.getElementById("quote").innerHTML =
+            '"' + quotes[random].text + '"';
+
+            document.getElementById("author").innerHTML =
+            "- " + quotes[random].author;
+
+        });
+
+
+        // Assignment 10 - Mini Todo List
+
+        document.getElementById("addTask").addEventListener("click", function() {
+
+            let task = document.getElementById("taskInput").value;
+
+            if (task == "") {
+
+                alert("Please enter a task!");
+
+            } else {
+
+                let li = document.createElement("li");
+
+                li.innerHTML = task + " ";
+
+                let deleteBtn = document.createElement("button");
+
+                deleteBtn.innerHTML = "Delete";
+
+                deleteBtn.addEventListener("click", function() {
+
+                    li.remove();
+
+                });
+
+                li.appendChild(deleteBtn);
+
+                document.getElementById("taskList").appendChild(li);
+
+                document.getElementById("taskInput").value = "";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
