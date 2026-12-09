@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Assignment 2 - Change Style on Click</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            background-color: #f2f2f2; 
+            padding: 20px; 
+            }
+        h1 { 
+            text-align: center; 
+            color: darkblue; 
+        }
+        .assignment { 
+            background-color: white; 
+            padding: 20px; 
+            margin: 20px; 
+            border: 1px solid gray; 
+            border-radius: 8px; 
+        }
+        button { 
+            padding: 8px 15px; 
+            margin: 5px; 
+            cursor: pointer; 
+        }
+    </style>
+</head>
+<body>
+    <h1>JavaScript DOM Assignment 2</h1>
+
+    <div class="assignment">
+        <h2>Assignment 2 - Change Style on Click</h2>
+        <h2 id="heading2">Hello! Change my style.</h2>
+        <button id="btn2">Change Style</button>
+    </div>
+
+    <script>
+        document.getElementById("btn2").addEventListener("click", function() {
+            let heading = document.getElementById("heading2");
+            heading.style.color = "red";
+            heading.style.fontSize = "35px";
+            heading.style.backgroundColor = "yellow";
+        });
+    </script>
+</body>
+</html>
