@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Assignment 4 - Live Character Counter</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            background-color: #f2f2f2; 
+            padding: 20px; }
+        h1 { 
+            text-align: center; 
+            color: darkblue; 
+        }
+        .assignment { 
+            background-color: white; 
+            padding: 20px; 
+            margin: 20px; 
+            border: 1px solid gray; 
+            border-radius: 8px; 
+        }
+        input { 
+            padding: 8px; 
+            margin: 5px; 
+        }
+        #count { 
+            font-weight: bold; 
+        }
+    </style>
+</head>
+<body>
+    <h1>JavaScript DOM Assignment 4</h1>
+
+    <div class="assignment">
+        <h2>Assignment 4 - Live Character Counter</h2>
+        <input type="text" id="textInput" placeholder="Enter something here">
+        <p>Characters: <span id="count">0</span></p>
+    </div>
+
+    <script>
+        document.getElementById("textInput").addEventListener("input", function() {
+            let text = document.getElementById("textInput").value;
+            let length = text.length;
+            let count = document.getElementById("count");
+
+            count.innerHTML = length;
+
+            if (length > 40) {
+                count.style.color = "red";
+            } else {
+                count.style.color = "black";
+            }
+        });
+    </script>
+</body>
+</html>
